@@ -9,8 +9,12 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar código do repositório
-        uses: actions/checkout@v4
+      - name: Baixar código do repositório (suporte nativo SHA-256)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -rf ./* ./.[!.]* 2>/dev/null || true
+          git clone --depth=1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" .
 
       - name: Configurar Node.js 22
         uses: actions/setup-node@v4
@@ -23,16 +27,26 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Instalar dependências e gerar pasta www
+      - name: Instalar dependências e criar projeto Android
         run: |
           npm install
           npm run prepare:web
-          if [ ! -d "android" ]; then npx cap add android; fi
+          npx cap add android
           npx cap sync android
+
+      - name: Ativar permissão de câmera para QR Code no AndroidManifest
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
+            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />|' "$MANIFEST"
+          fi
 
       - name: Compilar APK de Android
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Disponibilizar TatameFlow.apk para download
         uses: actions/upload-artifact@v4
