@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1d63dc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TatameFlow">
+  <title>TatameFlow — Gestão de Artes Marciais</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🥋</div>
+      <div>
+        <div class="brand-title">TatameFlow</div>
+        <div class="brand-sub" id="topbar-academy-name">CT Dragão Branco</div>
+      </div>
+    </div>
+    <div class="row" style="gap:8px;">
+      <span id="topbar-role-badge" class="badge badge-neutral" style="display:none;"></span>
+      <button class="btn btn-secondary btn-sm" id="btn-toggle-darkmode" title="Alternar tema Claro / Escuro">🌙</button>
+      <button class="btn btn-secondary btn-sm" id="btn-topbar-logout" style="display:none;">Sair</button>
+    </div>
+  </header>
+
+  <main id="app-root" class="app-main"></main>
+  <div id="app-modal"></div>
+
+  <script src="js/security.js"></script>
+  <script src="js/cloud-config.js"></script>
+  <script src="js/qr-engine.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui-student.js"></script>
+  <script src="js/ui-owner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

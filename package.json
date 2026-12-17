@@ -1,0 +1,19 @@
+{
+  "name": "tatameflow",
+  "version": "1.0.0",
+  "description": "TatameFlow — Aplicativo multi-academias de artes marciais (Android, iOS e Web)",
+  "scripts": {
+    "start": "node server.js",
+    "prepare:web": "node scripts/prepare-www.js",
+    "android:sync": "npm run prepare:web && npx cap sync android",
+    "ios:sync": "npm run prepare:web && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

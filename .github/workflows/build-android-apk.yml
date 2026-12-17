@@ -1,0 +1,41 @@
+name: Build Android APK (TatameFlow)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configurar Java 17 (para compilar Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Instalar dependências e gerar pasta www
+        run: |
+          npm install
+          npm run prepare:web
+          if [ ! -d "android" ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Compilar APK de Android
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Disponibilizar TatameFlow.apk para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: TatameFlow-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk

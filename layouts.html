@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos de Layout — TatamePro</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .concept-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .concept-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #05070c;
+    }
+    .concept-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🎨</div>
+      <div>
+        <div class="brand-title">TatamePro — Modelos de Layout</div>
+        <div class="brand-sub">Escolha o visual que você mais gostar</div>
+      </div>
+    </div>
+    <a class="btn btn-primary btn-sm" href="index.html" style="text-decoration:none;">⬅️ Voltar ao Aplicativo</a>
+  </header>
+
+  <main class="app-main">
+    <div class="card" style="text-align:center;">
+      <h1 style="font-size:22px;font-weight:900;">Escolha o Estilo Visual do Seu Aplicativo</h1>
+      <p class="muted" style="margin-top:6px;">Veja as 3 propostas abaixo e me fale qual número você prefere (1, 2 ou 3) — aplico esse estilo completo no app!</p>
+    </div>
+
+    <div class="gallery-grid">
+      <article class="concept-card">
+        <img src="previews/modelo1.jpg" alt="Modelo 1 — Tatame Neon Pro">
+        <div class="concept-info">
+          <span class="badge badge-danger" style="align-self:flex-start;">MODELO 1</span>
+          <h2 style="font-size:18px;font-weight:800;">Tatame Neon Pro</h2>
+          <p class="small">Escuro Obsidian + Vermelho Carmesim vibrante + cartões translúcidos estilo Whoop / Nike Training.</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="applyTheme('neon-pro','#e11d48')">✅ Usar Modelo 1 no App</button>
+        </div>
+      </article>
+
+      <article class="concept-card">
+        <img src="previews/modelo2.jpg" alt="Modelo 2 — Dojo Ouro Imperial">
+        <div class="concept-info">
+          <span class="badge badge-warn" style="align-self:flex-start;">MODELO 2</span>
+          <h2 style="font-size:18px;font-weight:800;">Dojo Ouro Imperial</h2>
+          <p class="small">Preto fosco + dourado metálico + textura sutil de kimono estilo clube de luta premium / UFC.</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="applyTheme('ouro-imperial','#d4af37')">✅ Usar Modelo 2 no App</button>
+        </div>
+      </article>
+
+      <article class="concept-card">
+        <img src="previews/modelo3.jpg" alt="Modelo 3 — Clean Sport Moderno">
+        <div class="concept-info">
+          <span class="badge badge-live" style="align-self:flex-start;">MODELO 3</span>
+          <h2 style="font-size:18px;font-weight:800;">Clean Sport Moderno</h2>
+          <p class="small">Claro branco minimalista + azul e vermelho vibrantes com sombras suaves estilo Apple Fitness / Strava.</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="applyTheme('clean-sport','#2563eb')">✅ Usar Modelo 3 no App</button>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script>
+    function applyTheme(themeId, brandColor) {
+      try {
+        const key = 'tatamepro_v1_state';
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const s = JSON.parse(raw);
+          s.academy = s.academy || {};
+          s.academy.themeId = themeId;
+          s.academy.brandColor = brandColor;
+          localStorage.setItem(key, JSON.stringify(s));
+        }
+      } catch (e) {}
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

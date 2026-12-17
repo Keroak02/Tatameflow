@@ -1,0 +1,10 @@
+{
+  "name": "TatameFlow — Gestão de Artes Marciais",
+  "short_name": "TatameFlow",
+  "description": "Check-in por QR Code, tempo de treino, faixas e comunidade de artes marciais.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#1d63dc",
+  "lang": "pt-BR"
+}
